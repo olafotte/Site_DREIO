@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dreio Engineering | Submarine HV Cables & Offshore Renewable Energy Consulting</title>
     <meta name="description"
-        content="Independent technical consultancy in Offshore Engineering, Submarine HV/HVDC Cables, Floating Wind, and Multiphysics Simulation (OrcaFlex, COMSOL, Ansys). Led by Olaf Otte.">
+        content="Independent technical consultancy in Offshore Engineering, Submarine HV/HVDC Cables, Floating Wind, Materials Science, and Multiphysics Simulation. Led by partners Olaf Otte and Nayane Lazzarin.">
     <meta name="keywords"
-        content="Submarine Cables, HVDC, HVAC, Floating Wind, Offshore Wind, OrcaFlex, COMSOL, CIGRE TB 862, Dreio Engineering, Olaf Otte, Mechanical Engineering">
+        content="Submarine Cables, HVDC, HVAC, Floating Wind, Offshore Wind, OrcaFlex, UFLEX, COMSOL, CIGRE TB 862, Dreio Engineering, Olaf Otte, Nayane Lazzarin, Mechanical Engineering, Polymer Science, Materials Science">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -737,38 +737,84 @@
         }
 
         /* ==========================================================================
-           LEADERSHIP / BIO SECTION (OLAF OTTE)
+           LEADERSHIP / PARTNERS SECTION (OLAF OTTE & NAYANE LAZZARIN)
            ========================================================================== */
-        .bio-grid {
+        .partners-intro {
+            text-align: center;
+            max-width: 880px;
+            margin: 0 auto 56px;
+        }
+
+        .partners-intro p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+
+        .partners-intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .partners-grid {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 60px;
-            align-items: center;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 36px;
+            align-items: stretch;
         }
 
         .bio-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 40px;
+            padding: 38px 34px;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .bio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            opacity: 0.7;
+        }
+
+        .bio-card:hover {
+            border-color: var(--border-highlight);
+            box-shadow: 0 16px 40px rgba(0, 242, 254, 0.07);
+        }
+
+        .bio-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 26px;
         }
 
         .bio-avatar-box {
-            width: 210px;
-            height: 210px;
+            width: 144px;
+            height: 144px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.18) 0%, rgba(79, 70, 229, 0.35) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
+            font-family: var(--font-display);
+            font-size: 2.1rem;
             font-weight: 800;
-            color: #070B14;
-            margin-bottom: 24px;
+            color: #FFFFFF;
             box-shadow: 0 8px 25px var(--primary-glow);
             overflow: hidden;
             border: 3px solid var(--primary);
+            flex-shrink: 0;
+            position: relative;
         }
 
         .bio-avatar-img {
@@ -779,34 +825,84 @@
             display: block;
         }
 
+        .bio-avatar-nayane {
+            transform: scale(1.48);
+            transform-origin: 50% 22%;
+        }
+
+        .bio-summary {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .bio-title-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
         .bio-name {
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             font-weight: 800;
             color: #FFFFFF;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
+            line-height: 1.2;
         }
 
         .bio-role {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: var(--primary);
             font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .bio-linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .bio-linkedin-link:hover {
+            color: var(--primary);
+            border-color: var(--border-highlight);
+            background: rgba(0, 242, 254, 0.08);
         }
 
         .bio-info-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 28px;
+            gap: 11px;
+            margin-bottom: 22px;
         }
 
         .bio-info-item {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 12px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .bio-info-item svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--primary);
         }
 
         .bio-info-item strong {
@@ -817,35 +913,25 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 28px;
         }
 
         .tag-item {
-            font-size: 0.8rem;
-            padding: 5px 12px;
+            font-size: 0.78rem;
+            padding: 4px 11px;
             border-radius: 20px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-color);
             color: var(--text-main);
         }
 
-        .bio-content h3 {
-            font-size: 1.8rem;
-            color: #FFFFFF;
-            margin-bottom: 20px;
-        }
-
-        .bio-content p {
-            font-size: 1rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
         .experience-timeline {
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            margin-top: 32px;
+            gap: 18px;
+            padding-top: 26px;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
         }
 
         .exp-item {
@@ -1096,7 +1182,7 @@
         @media (max-width: 1024px) {
 
             .hero-grid,
-            .bio-grid,
+            .partners-grid,
             .contact-grid {
                 grid-template-columns: 1fr;
                 gap: 48px;
@@ -1302,10 +1388,20 @@
                 gap: 8px;
             }
 
+            .bio-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .bio-title-group {
+                align-items: center;
+            }
+
             .bio-avatar-box {
-                width: 150px;
-                height: 150px;
-                margin: 0 auto 20px;
+                width: 132px;
+                height: 132px;
+                margin: 0 auto;
             }
 
             .bio-name {
@@ -1508,8 +1604,8 @@
                     <div class="track-item">
                         <div class="track-content">
                             <h4 data-i18n="track3_title">International Track Record (Italy & Brazil)</h4>
-                            <p data-i18n="track3_desc">Product management and R&D at Prysmian for deepwater HVDC links
-                                and subsea umbilicals.</p>
+                            <p data-i18n="track3_desc">Product management, materials R&D, and subsea systems engineering
+                                at Prysmian for deepwater HVDC links, optical cables, flexible pipes, and umbilicals.</p>
                         </div>
                     </div>
                 </div>
@@ -1583,8 +1679,8 @@
                                 (CIGRE TB 880).</span></li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                                 <polyline points="20 6 9 17 4 12" />
-                            </svg> <span data-i18n="service2_l3">Finite Element Analysis (FEA) in Ansys and Abaqus for
-                                umbilicals and accessories.</span>
+                            </svg> <span data-i18n="service2_l3">Finite Element Analysis (FEA) in UFLEX, Ansys, and
+                                Abaqus for dynamic cables, umbilicals, and accessories.</span>
                         </li>
                     </ul>
                 </div>
@@ -1597,12 +1693,12 @@
                     <ul class="service-list">
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                                 <polyline points="20 6 9 17 4 12" />
-                            </svg> <span data-i18n="service3_l1">Preliminary technical feasibility studies (Desktop
-                                Studies) for floating wind.</span></li>
+                            </svg> <span data-i18n="service3_l1">Feasibility studies and cable connection solutions for
+                                floating wind developments.</span></li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                                 <polyline points="20 6 9 17 4 12" />
-                            </svg> <span data-i18n="service3_l2">Supplier technical qualification and factory audit
-                                processes.</span></li>
+                            </svg> <span data-i18n="service3_l2">Polymeric material selection, supplier qualification,
+                                and factory audit processes.</span></li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                                 <polyline points="20 6 9 17 4 12" />
                             </svg> <span data-i18n="service3_l3">Failure root-cause analysis and laboratory test
@@ -1656,11 +1752,11 @@
 
                 <div class="tech-card">
                     <div class="tech-name">
-                        <span data-i18n="tech4_name">Ansys / Abaqus</span>
+                        <span data-i18n="tech4_name">UFLEX / Ansys / Abaqus</span>
                         <span class="tech-badge">Advanced FEA</span>
                     </div>
-                    <p class="tech-desc" data-i18n="tech4_desc">Non-linear structural simulation of cable components,
-                        termination accessories, and crushing behavior.</p>
+                    <p class="tech-desc" data-i18n="tech4_desc">Cross-section mechanical/thermal modeling and non-linear
+                        structural simulation of dynamic cables, accessories, and crushing behavior.</p>
                 </div>
 
                 <div class="tech-card">
@@ -1676,18 +1772,50 @@
     </section>
 
     <!-- ==========================================================================
-         LEADERSHIP / BIO SECTION (OLAF OTTE)
+         LEADERSHIP / PARTNERS SECTION (OLAF OTTE & NAYANE LAZZARIN)
          ========================================================================== -->
     <section id="lideranca">
         <div class="container">
-            <div class="bio-grid">
-                <!-- Left Profile Card -->
+            <div class="partners-intro">
+                <span class="section-tag" data-i18n="bio_tag">Leadership & Partners</span>
+                <h2 class="section-title" data-i18n="bio_title">Solid International Track Record in Offshore Engineering</h2>
+                <p data-i18n="bio_p1" data-i18n-html="true">
+                    Founded in 2022 by partners <strong>Olaf Otte</strong> and <strong>Nayane Lazzarin</strong>,
+                    <strong>Dreio Engineering</strong> combines the flexibility and agility of an independent
+                    consultancy with complementary expertise in mechanical systems, subsea cables, and polymer materials
+                    science gained at major European R&D centers and global manufacturing plants.
+                </p>
+                <p data-i18n="bio_p2">
+                    With hands-on experience developing subsea products, qualifying materials, and managing major
+                    offshore energy projects across Europe and South America, the partners deliver precise diagnostics
+                    and unbiased engineering statements to maximize asset performance and reliability.
+                </p>
+            </div>
+
+            <div class="partners-grid">
+                <!-- Partner 1: Olaf Otte -->
                 <div class="bio-card">
-                    <div class="bio-avatar-box">
-                        <img src="auxiliar/Olaf_Otte.JPG" alt="Olaf Otte" class="bio-avatar-img">
+                    <div class="bio-header">
+                        <div class="bio-avatar-box">
+                            <img src="auxiliar/Olaf_Otte.JPG" alt="Olaf Otte" class="bio-avatar-img">
+                        </div>
+                        <div class="bio-title-group">
+                            <h3 class="bio-name">Olaf Otte</h3>
+                            <p class="bio-role" data-i18n="bio_role">Mechanical Engineer | Partner & Principal Consultant</p>
+                            <a href="https://www.linkedin.com/in/olaf-otte/" target="_blank" rel="noopener noreferrer"
+                                class="bio-linkedin-link">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                                <span data-i18n="bio_li_btn">LinkedIn Profile</span>
+                            </a>
+                        </div>
                     </div>
-                    <h3 class="bio-name">Olaf Otte</h3>
-                    <p class="bio-role" data-i18n="bio_role">Mechanical Engineer | Principal Consultant & Owner</p>
+
+                    <p class="bio-summary" data-i18n="olaf_summary">
+                        Specialist in submarine HV/HVDC cable systems, dynamic applications for floating wind,
+                        multiphysics modeling, and EPCI technical advisory from concept through in-service integrity.
+                    </p>
 
                     <ul class="bio-info-list">
                         <li class="bio-info-item">
@@ -1727,41 +1855,24 @@
                         <span class="tag-item">OrcaFlex</span>
                         <span class="tag-item">Python</span>
                         <span class="tag-item">COMSOL</span>
-                        <span class="tag-item">SolidWorks</span>
-                        <span class="tag-item">Onshape</span>
+                        <span class="tag-item">SolidWorks / Onshape</span>
                         <span class="tag-item">Floating Wind</span>
                         <span class="tag-item">Cable Protection Systems</span>
-                        <span class="tag-item">Fatigue assessment</span>
-                        <span class="tag-item">Deep water HVAC/HVDC cables</span>
-                        <span class="tag-item">Contract Claims</span>
+                        <span class="tag-item">Fatigue Assessment</span>
+                        <span class="tag-item">Deepwater Cables</span>
                         <span class="tag-item">Employer Requirements</span>
-                        <span class="tag-item">CIGRE TB 862 (WG B1.63)</span>
+                        <span class="tag-item">Contract Claims</span>
+                        <span class="tag-item">CIGRE TB 862</span>
                     </div>
-                </div>
-
-                <!-- Right Bio Experience -->
-                <div class="bio-content">
-                    <span class="section-tag" data-i18n="bio_tag">Technical Leadership</span>
-                    <h3 data-i18n="bio_title">Solid International Track Record in Offshore Engineering</h3>
-                    <p data-i18n="bio_p1" data-i18n-html="true">
-                        <strong>Dreio Engineering</strong> combines the flexibility and agility of an independent
-                        consultancy with technical expertise gained in major European R&D centers and global cable
-                        manufacturing plants.
-                    </p>
-                    <p data-i18n="bio_p2">
-                        With hands-on experience developing products and managing major offshore energy projects in
-                        Europe and South America, the company provides precise diagnostics and unbiased engineering
-                        statements to maximize energy asset performance and reliability.
-                    </p>
 
                     <div class="experience-timeline">
                         <div class="exp-item">
-                            <div class="exp-title" data-i18n="exp1_title">Owner & Principal Consultant — Dreio
+                            <div class="exp-title" data-i18n="exp1_title">Partner & Principal Consultant — Dreio
                                 Engenharia LTDA</div>
                             <div class="exp-sub" data-i18n="exp1_sub">Mar 2022 – Present | Blumenau (Brazil)</div>
                             <div class="exp-desc" data-i18n="exp1_desc">Engineering consultancy for global renewable
                                 energy developers, supporting HV submarine cables, floating wind developments, employer
-                                requirements writing and technical contract claims.</div>
+                                requirements writing, and technical contract claims.</div>
                         </div>
 
                         <div class="exp-item">
@@ -1779,6 +1890,111 @@
                             <div class="exp-desc" data-i18n="exp3_desc">Project engineering with dynamic subsea
                                 umbilicals for the Brazilian O&G market. R&D in cable design, testing, and advanced
                                 simulation in OrcaFlex, Ansys, and Abaqus.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 2: Nayane Lazzarin -->
+                <div class="bio-card">
+                    <div class="bio-header">
+                        <div class="bio-avatar-box">
+                            <img src="auxiliar/Nayane_Lazzarin.jpg" alt="Nayane Lazzarin"
+                                class="bio-avatar-img bio-avatar-nayane">
+                        </div>
+                        <div class="bio-title-group">
+                            <h3 class="bio-name">Nayane Lazzarin</h3>
+                            <p class="bio-role" data-i18n="nay_role">Chemical Engineer | Partner & Senior Engineer</p>
+                            <a href="https://www.linkedin.com/in/nayane-lazzarin" target="_blank"
+                                rel="noopener noreferrer" class="bio-linkedin-link">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                                <span data-i18n="bio_li_btn">LinkedIn Profile</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="bio-summary" data-i18n="nay_summary">
+                        Senior Engineer with international experience bridging laboratory polymer research,
+                        computational modeling, supplier qualification, and project management from concept to
+                        industrial application.
+                    </p>
+
+                    <ul class="bio-info-list">
+                        <li class="bio-info-item">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                                <path
+                                    d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                            </svg>
+                            <span data-i18n="nay_degree" data-i18n-html="true">Degree: <strong>UFSC (B.Eng. Chemical
+                                    Engineering)</strong></span>
+                        </li>
+                        <li class="bio-info-item">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path d="M9 3h6M10 3v6.5L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-9.5V3" />
+                            </svg>
+                            <span data-i18n="nay_research" data-i18n-html="true">R&D: <strong>TU Eindhoven (NL) & CNPq /
+                                    UFSC (Polymer Nanocomposites)</strong></span>
+                        </li>
+                        <li class="bio-info-item">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M2 12h20" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                            <span data-i18n="nay_languages" data-i18n-html="true">Languages: <strong>Portuguese
+                                    (Native), English (Fluent), Italian (Fluent), Spanish (Elementary)</strong></span>
+                        </li>
+                    </ul>
+
+                    <div class="bio-tags">
+                        <span class="tag-item">Materials Science</span>
+                        <span class="tag-item">Polymer Science & Nanocomposites</span>
+                        <span class="tag-item">Dynamic Submarine Cables</span>
+                        <span class="tag-item">Floating Wind Connections</span>
+                        <span class="tag-item">OrcaFlex</span>
+                        <span class="tag-item">UFLEX</span>
+                        <span class="tag-item">COMSOL</span>
+                        <span class="tag-item">Python</span>
+                        <span class="tag-item">Flexible Pipes & Umbilicals</span>
+                        <span class="tag-item">Gas Permeation</span>
+                        <span class="tag-item">Optical Fiber Cables</span>
+                        <span class="tag-item">Supplier Qualification</span>
+                    </div>
+
+                    <div class="experience-timeline">
+                        <div class="exp-item">
+                            <div class="exp-title" data-i18n="nay_exp1_title">Partner & Senior Engineer — Dreio
+                                Engenharia LTDA</div>
+                            <div class="exp-sub" data-i18n="nay_exp1_sub">Mar 2022 – Present | Blumenau (Brazil)</div>
+                            <div class="exp-desc" data-i18n="nay_exp1_desc">Submarine HV cable engineering consultancy
+                                for offshore renewable energy, focusing on floating wind farm cable connection solutions
+                                and dynamic mechanical and thermal simulations using OrcaFlex, UFLEX, COMSOL, and custom
+                                Python solutions.</div>
+                        </div>
+
+                        <div class="exp-item">
+                            <div class="exp-title" data-i18n="nay_exp2_title">Materials Specialist — Prysmian Group</div>
+                            <div class="exp-sub" data-i18n="nay_exp2_sub">Nov 2016 – Jan 2021 | Milan (Italy)</div>
+                            <div class="exp-desc" data-i18n="nay_exp2_desc">Led R&D in telecom cables, managing material
+                                selection for optical fiber cables and materials project management for new
+                                developments, while overseeing supplier qualification, testing, and production across
+                                multiple plants.</div>
+                        </div>
+
+                        <div class="exp-item">
+                            <div class="exp-title" data-i18n="nay_exp3_title">Subsea Systems Engineer (Flexible Pipes &
+                                Umbilicals) — Prysmian Group</div>
+                            <div class="exp-sub" data-i18n="nay_exp3_sub">Feb 2013 – Oct 2016 | Vila Velha (Brazil)</div>
+                            <div class="exp-desc" data-i18n="nay_exp3_desc">Performed OrcaFlex simulations for umbilical
+                                cables, developed calculation tools for umbilical electrical properties, and acted as
+                                specialist in gas permeation through flexible pipes (experimental testing and
+                                simulation).</div>
                         </div>
                     </div>
                 </div>
@@ -1891,11 +2107,21 @@
                             </div>
                         </div>
 
-                        <a href="https://www.linkedin.com/in/olaf-otte/" target="_blank" class="contact-method-item">
+                        <a href="https://www.linkedin.com/in/olaf-otte/" target="_blank" rel="noopener noreferrer"
+                            class="contact-method-item">
                             <div class="method-icon">🔗</div>
                             <div class="method-text">
                                 <label data-i18n="contact_li_label">LinkedIn</label>
                                 <span data-i18n="contact_li_val">Connect with Olaf Otte</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/nayane-lazzarin" target="_blank" rel="noopener noreferrer"
+                            class="contact-method-item">
+                            <div class="method-icon">🔗</div>
+                            <div class="method-text">
+                                <label data-i18n="contact_li_label">LinkedIn</label>
+                                <span data-i18n="contact_li2_val">Connect with Nayane Lazzarin</span>
                             </div>
                         </a>
                     </div>
@@ -2008,7 +2234,7 @@
         const translations = {
             en: {
                 meta_title: "Dreio Engineering | Submarine HV Cables & Offshore Renewable Energy Consulting",
-                meta_desc: "Independent technical consultancy in Offshore Engineering, Submarine HV/HVDC Cables, Floating Wind, and Multiphysics Simulation (OrcaFlex, COMSOL, Ansys). Led by Olaf Otte.",
+                meta_desc: "Independent technical consultancy in Offshore Engineering, Submarine HV/HVDC Cables, Floating Wind, Materials Science, and Multiphysics Simulation. Led by partners Olaf Otte and Nayane Lazzarin.",
                 nav_services: "Services",
                 nav_tech: "Software & FEA",
                 nav_about: "About",
@@ -2029,7 +2255,7 @@
                 track2_title: "CIGRE WG B1.63 Member (TB 862)",
                 track2_desc: "Co-authorship of international recommendations for mechanical testing of submarine cables in dynamic applications.",
                 track3_title: "International Track Record (Italy & Brazil)",
-                track3_desc: "Product management and R&D at Prysmian for deepwater HVDC links and subsea umbilicals.",
+                track3_desc: "Product management, materials R&D, and subsea systems engineering at Prysmian for deepwater HVDC links, optical cables, flexible pipes, and umbilicals.",
                 clients_title: "Experience with Industry Leaders:",
 
                 services_tag: "Specialties",
@@ -2045,12 +2271,12 @@
                 service2_desc: "Advanced numerical modeling to determine thermal, electrical, and mechanical operational limits of subsea cables and accessories.",
                 service2_l1: "Hydrodynamic, static, and dynamic global analysis in OrcaFlex.",
                 service2_l2: "Coupled electromagnetic and thermal modeling in COMSOL (CIGRE TB 880).",
-                service2_l3: "Finite Element Analysis (FEA) in Ansys and Abaqus for umbilicals and accessories.",
+                service2_l3: "Finite Element Analysis (FEA) in UFLEX, Ansys, and Abaqus for dynamic cables, umbilicals, and accessories.",
 
                 service3_title: "R&D, Qualification & Floating Wind",
                 service3_desc: "Research, development, and strategic advisory for dynamic high-voltage applications in deep and ultra-deep waters.",
-                service3_l1: "Preliminary technical feasibility studies (Desktop Studies) for floating wind.",
-                service3_l2: "Supplier technical qualification and factory audit processes.",
+                service3_l1: "Feasibility studies and cable connection solutions for floating wind developments.",
+                service3_l2: "Polymeric material selection, supplier qualification, and factory audit processes.",
                 service3_l3: "Failure root-cause analysis and laboratory test specification.",
 
                 tech_tag: "Computational Capabilities",
@@ -2062,28 +2288,46 @@
                 tech2_desc: "Global static and dynamic analysis of umbilicals, dynamic cables for Floating Wind, and Cable Protection Systems (CPS).",
                 tech3_name: "Multiphysics",
                 tech3_desc: "Coupled electromagnetic and thermal modeling for high-voltage cables according to CIGRE TB 880 recommendations.",
-                tech4_name: "Ansys / Abaqus",
-                tech4_desc: "Non-linear structural simulation of cable components, termination accessories, and crushing behavior.",
+                tech4_name: "UFLEX / Ansys / Abaqus",
+                tech4_desc: "Cross-section mechanical/thermal modeling and non-linear structural simulation of dynamic cables, accessories, and crushing behavior.",
                 tech5_name: "3D CAD",
                 tech5_desc: "Detailed 3D modeling of complex assemblies, connectors, and accessories for umbilicals and power cables using SolidWorks and cloud-native Onshape.",
 
-                bio_role: "Mechanical Engineer | Principal Consultant & Owner",
+                bio_tag: "Leadership & Partners",
+                bio_title: "Solid International Track Record in Offshore Engineering",
+                bio_p1: "Founded in 2022 by partners <strong>Olaf Otte</strong> and <strong>Nayane Lazzarin</strong>, <strong>Dreio Engineering</strong> combines the flexibility and agility of an independent consultancy with complementary expertise in mechanical systems, subsea cables, and polymer materials science gained at major European R&D centers and global manufacturing plants.",
+                bio_p2: "With hands-on experience developing subsea products, qualifying materials, and managing major offshore energy projects across Europe and South America, the partners deliver precise diagnostics and unbiased engineering statements to maximize asset performance and reliability.",
+                bio_li_btn: "LinkedIn Profile",
+
+                bio_role: "Mechanical Engineer | Partner & Principal Consultant",
+                olaf_summary: "Specialist in submarine HV/HVDC cable systems, dynamic applications for floating wind, multiphysics modeling, and EPCI technical advisory from concept through in-service integrity.",
                 bio_degree: "Degree: <strong>UFSC (B.Sc. Mechanical Engineering)</strong>",
                 bio_committee: "Committee: <strong>CIGRE WG B1.63 (TB 862)</strong>",
                 bio_languages: "Languages: <strong>Portuguese (Native), English (Fluent), Italian (Fluent), German (Basic)</strong>",
-                bio_tag: "Technical Leadership",
-                bio_title: "Solid International Track Record in Offshore Engineering",
-                bio_p1: "<strong>Dreio Engineering</strong> combines the flexibility and agility of an independent consultancy with technical expertise gained in major European R&D centers and global cable manufacturing plants.",
-                bio_p2: "With hands-on experience developing products and managing major offshore energy projects in Europe and South America, the company provides precise diagnostics and unbiased engineering statements to maximize energy asset performance and reliability.",
-                exp1_title: "Owner & Principal Consultant — Dreio Engenharia LTDA",
+                exp1_title: "Partner & Principal Consultant — Dreio Engenharia LTDA",
                 exp1_sub: "Mar 2022 – Present | Blumenau (Brazil)",
-                exp1_desc: "Engineering consultancy for global renewable energy developers, supporting HV submarine cables, floating wind developments, employer requirements writing and technical contract claims.",
+                exp1_desc: "Engineering consultancy for global renewable energy developers, supporting HV submarine cables, floating wind developments, employer requirements writing, and technical contract claims.",
                 exp2_title: "System Engineer / Product Manager — Prysmian Powerlink",
                 exp2_sub: "May 2016 – Jan 2021 | Milan (Italy)",
                 exp2_desc: "Designer of extruded Medium, High, and Extra High Voltage cables (AC/DC). Product Management focused on deepwater HVDC links and dynamic MVAC cables for floating wind.",
                 exp3_title: "Senior Project Engineer — Prysmian Group",
                 exp3_sub: "May 2012 – Apr 2016 | Vila Velha (Brazil)",
                 exp3_desc: "Project engineering with dynamic subsea umbilicals for the Brazilian O&G market. R&D in cable design, testing, and advanced simulation in OrcaFlex, Ansys, and Abaqus.",
+
+                nay_role: "Chemical Engineer | Partner & Senior Engineer",
+                nay_summary: "Senior Engineer with international experience bridging laboratory polymer research, computational modeling, supplier qualification, and project management from concept to industrial application.",
+                nay_degree: "Degree: <strong>UFSC (B.Eng. Chemical Engineering)</strong>",
+                nay_research: "R&D: <strong>TU Eindhoven (NL) & CNPq / UFSC (Polymer Nanocomposites)</strong>",
+                nay_languages: "Languages: <strong>Portuguese (Native), English (Fluent), Italian (Fluent), Spanish (Elementary)</strong>",
+                nay_exp1_title: "Partner & Senior Engineer — Dreio Engenharia LTDA",
+                nay_exp1_sub: "Mar 2022 – Present | Blumenau (Brazil)",
+                nay_exp1_desc: "Submarine HV cable engineering consultancy for offshore renewable energy, focusing on floating wind farm cable connection solutions and dynamic mechanical and thermal simulations using OrcaFlex, UFLEX, COMSOL, and custom Python solutions.",
+                nay_exp2_title: "Materials Specialist — Prysmian Group",
+                nay_exp2_sub: "Nov 2016 – Jan 2021 | Milan (Italy)",
+                nay_exp2_desc: "Led R&D in telecom cables, managing material selection for optical fiber cables and materials project management for new developments, while overseeing supplier qualification, testing, and production across multiple plants.",
+                nay_exp3_title: "Subsea Systems Engineer (Flexible Pipes & Umbilicals) — Prysmian Group",
+                nay_exp3_sub: "Feb 2013 – Oct 2016 | Vila Velha (Brazil)",
+                nay_exp3_desc: "Performed OrcaFlex simulations for umbilical cables, developed calculation tools for umbilical electrical properties, and acted as specialist in gas permeation through flexible pipes (experimental testing and simulation).",
 
                 pub_tag: "Research & Publications",
                 pub_title: "Publications & International Contributions",
@@ -2108,6 +2352,7 @@
                 contact_loc_val: "Blumenau, SC – Brazil (Global Outreach)",
                 contact_li_label: "LinkedIn",
                 contact_li_val: "Connect with Olaf Otte",
+                contact_li2_val: "Connect with Nayane Lazzarin",
                 form_title: "Request a Technical Proposal",
                 form_name_label: "Full Name",
                 form_name_ph: "Your name",
@@ -2125,7 +2370,7 @@
             },
             pt: {
                 meta_title: "Dreio Engineering | Consultoria em Cabos Submarinos AT & Energia Eólica Offshore",
-                meta_desc: "Consultoria técnica independente em Engenharia Offshore, Cabos Submarinos de Alta Tensão, Eólica Flutuante e Simulação Multifísica. Liderada por Olaf Otte.",
+                meta_desc: "Consultoria técnica independente em Engenharia Offshore, Cabos Submarinos de Alta Tensão, Eólica Flutuante, Ciência dos Materiais e Simulação Multifísica. Liderada pelos sócios Olaf Otte e Nayane Lazzarin.",
                 nav_services: "Serviços",
                 nav_tech: "Softwares & FEA",
                 nav_about: "Sobre",
@@ -2146,7 +2391,7 @@
                 track2_title: "Membro do CIGRE WG B1.63 (TB 862)",
                 track2_desc: "Coautoria de recomendações internacionais para ensaios mecânicos de cabos submarinos em aplicações dinâmicas.",
                 track3_title: "Experiência Internacional (Itália & Brasil)",
-                track3_desc: "Gestão de produtos e P&D na Prysmian em conexões de cabos submarinos de alta tensão e umbilicais submarinos.",
+                track3_desc: "Gestão de produtos, P&D em materiais e engenharia submarina na Prysmian em conexões de alta tensão, cabos ópticos, dutos flexíveis e umbilicais.",
                 clients_title: "Experiência com Líderes da Indústria:",
 
                 services_tag: "Especialidades",
@@ -2162,12 +2407,12 @@
                 service2_desc: "Modelagem numérica avançada para determinação dos limites operacionais térmicos, elétricos e mecânicos de cabos e acessórios submarinos.",
                 service2_l1: "Análise hidrodinâmica, estática e dinâmica global no OrcaFlex.",
                 service2_l2: "Modelagem acoplada eletromagnética e térmica no COMSOL (CIGRE TB 880).",
-                service2_l3: "Análise por Elementos Finitos (FEA) no Ansys e Abaqus para umbilicais e acessórios.",
+                service2_l3: "Análise por Elementos Finitos (FEA) no UFLEX, Ansys e Abaqus para cabos dinâmicos, umbilicais e acessórios.",
 
                 service3_title: "P&D, Qualificação & Eólica Flutuante",
                 service3_desc: "Pesquisa, desenvolvimento e consultoria estratégica para aplicações dinâmicas de alta tensão em águas profundas e ultraprofundas.",
-                service3_l1: "Estudos preliminares de viabilidade técnica (Desktop Studies) para eólica flutuante.",
-                service3_l2: "Processos de qualificação técnica de fornecedores e auditorias de fábrica.",
+                service3_l1: "Estudos de viabilidade técnica e soluções de conexão de cabos para eólica flutuante.",
+                service3_l2: "Seleção de materiais poliméricos, qualificação técnica de fornecedores e auditorias de fábrica.",
                 service3_l3: "Análise de causa raiz de falhas e especificação de ensaios laboratoriais.",
 
                 tech_tag: "Capacidades Computacionais",
@@ -2179,20 +2424,23 @@
                 tech2_desc: "Análise estática e dinâmica global de umbilicais, cabos dinâmicos para Eólica Flutuante e Sistemas de Proteção de Cabos (CPS).",
                 tech3_name: "Multifísica",
                 tech3_desc: "Modelagem acoplada eletromagnética e térmica para cabos de alta tensão conforme recomendações da CIGRE TB 880.",
-                tech4_name: "Ansys / Abaqus",
-                tech4_desc: "Simulação estrutural não-linear de componentes de cabos, acessórios de terminação e comportamento ao esmagamento.",
+                tech4_name: "UFLEX / Ansys / Abaqus",
+                tech4_desc: "Modelagem mecânica/térmica de seção transversal e simulação estrutural não-linear de cabos dinâmicos, acessórios e esmagamento.",
                 tech5_name: "CAD 3D",
                 tech5_desc: "Modelagem 3D detalhada de conjuntos complexos, conectores e acessórios para umbilicais e cabos de potência via SolidWorks e Onshape.",
 
-                bio_role: "Engenheiro Mecânico | Consultor Principal & Proprietário",
+                bio_tag: "Sócios & Liderança Técnica",
+                bio_title: "Sólida Trajetória Internacional em Engenharia Offshore",
+                bio_p1: "Fundada em 2022 pelos sócios <strong>Olaf Otte</strong> e <strong>Nayane Lazzarin</strong>, a <strong>Dreio Engineering</strong> combina a flexibilidade e agilidade de uma consultoria independente com expertises complementares em sistemas mecânicos, cabos submarinos e ciência de polímeros adquiridas em grandes centros de P&D europeus e plantas fabris globais.",
+                bio_p2: "Com experiência prática no desenvolvimento de produtos submarinos, qualificação de materiais e gestão de grandes projetos de energia offshore na Europa e América do Sul, os sócios entregam diagnósticos precisos e pareceres isentos de engenharia para maximizar o desempenho e a confiabilidade de ativos.",
+                bio_li_btn: "Perfil no LinkedIn",
+
+                bio_role: "Engenheiro Mecânico | Sócio & Consultor Principal",
+                olaf_summary: "Especialista em sistemas de cabos submarinos AT/CCAT, aplicações dinâmicas para eólica flutuante, modelagem multifísica e consultoria técnica EPCI do conceito à integridade em operação.",
                 bio_degree: "Formação: <strong>UFSC (Engenharia Mecânica)</strong>",
                 bio_committee: "Comitê: <strong>CIGRE WG B1.63 (TB 862)</strong>",
                 bio_languages: "Idiomas: <strong>Português (Nativo), Inglês (Fluente), Italiano (Fluente), Alemão (Básico)</strong>",
-                bio_tag: "Liderança Técnica",
-                bio_title: "Sólida Trajetória Internacional em Engenharia Offshore",
-                bio_p1: "A <strong>Dreio Engineering</strong> combina a flexibilidade e agilidade de uma consultoria independente com a expertise técnica adquirida em grandes centros de P&D europeus e plantas fabris globais de cabos.",
-                bio_p2: "Com experiência prática no desenvolvimento de produtos e gestão de grandes projetos de energia offshore na Europa e América do Sul, a empresa fornece diagnósticos precisos e pareceres isentos de engenharia para maximizar o desempenho e a confiabilidade de ativos de energia.",
-                exp1_title: "Proprietário & Consultor Principal — Dreio Engenharia LTDA",
+                exp1_title: "Sócio & Consultor Principal — Dreio Engenharia LTDA",
                 exp1_sub: "Mar 2022 – Presente | Blumenau (Brasil)",
                 exp1_desc: "Consultoria de engenharia para desenvolvedores globais de energia renovável, atuando em cabos submarinos de alta tensão, eólica flutuante, redação de requisitos do contratante e pleitos técnicos contratuais.",
                 exp2_title: "Engenheiro de Sistemas / Gerente de Produto — Prysmian Powerlink",
@@ -2201,6 +2449,21 @@
                 exp3_title: "Engenheiro de Projetos Sênior — Prysmian Group",
                 exp3_sub: "Mai 2012 – Abr 2016 | Vila Velha (Brasil)",
                 exp3_desc: "Engenharia de projetos com umbilicais submarinos dinâmicos para o mercado brasileiro de E&P. P&D em projeto de cabos, testes e simulação avançada em OrcaFlex, Ansys e Abaqus.",
+
+                nay_role: "Engenheira Química | Sócia & Engenheira Sênior",
+                nay_summary: "Engenheira Sênior com experiência internacional integrando pesquisa laboratorial em polímeros, modelagem computacional, qualificação de fornecedores e gestão de projetos do conceito à aplicação industrial.",
+                nay_degree: "Formação: <strong>UFSC (Engenharia Química)</strong>",
+                nay_research: "P&D: <strong>TU Eindhoven (Holanda) & CNPq / UFSC (Nanocompósitos Poliméricos)</strong>",
+                nay_languages: "Idiomas: <strong>Português (Nativo), Inglês (Fluente), Italiano (Fluente), Espanhol (Básico)</strong>",
+                nay_exp1_title: "Sócia & Engenheira Sênior — Dreio Engenharia LTDA",
+                nay_exp1_sub: "Mar 2022 – Presente | Blumenau (Brasil)",
+                nay_exp1_desc: "Consultoria especializada em cabos submarinos de alta tensão para energia renovável offshore, com foco em soluções de conexão para parques eólicos flutuantes e simulações mecânicas e térmicas dinâmicas no OrcaFlex, UFLEX, COMSOL e soluções em Python.",
+                nay_exp2_title: "Especialista em Materiais — Prysmian Group",
+                nay_exp2_sub: "Nov 2016 – Jan 2021 | Milão (Itália)",
+                nay_exp2_desc: "Liderança de P&D em cabos de telecomunicações, gerenciando seleção de materiais para cabos de fibra óptica e gestão de projetos de novos desenvolvimentos, qualificação de fornecedores, ensaios e produção em múltiplas plantas.",
+                nay_exp3_title: "Engenheira de Sistemas Submarinos (Dutos Flexíveis & Umbilicais) — Prysmian Group",
+                nay_exp3_sub: "Fev 2013 – Out 2016 | Vila Velha (Brasil)",
+                nay_exp3_desc: "Simulações no OrcaFlex para cabos umbilicais, desenvolvimento de ferramentas de cálculo de propriedades elétricas de umbilicais e atuação como especialista em permeação de gases em dutos flexíveis (ensaios experimentais e simulação).",
 
                 pub_tag: "Pesquisa & Publicações",
                 pub_title: "Publicações & Contribuições Internacionais",
@@ -2225,6 +2488,7 @@
                 contact_loc_val: "Blumenau, SC – Brasil (Atendimento Global)",
                 contact_li_label: "LinkedIn",
                 contact_li_val: "Conecte-se com Olaf Otte",
+                contact_li2_val: "Conecte-se com Nayane Lazzarin",
                 form_title: "Solicite uma Proposta Técnica",
                 form_name_label: "Nome Completo",
                 form_name_ph: "Seu nome",
